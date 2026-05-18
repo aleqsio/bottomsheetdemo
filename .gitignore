@@ -1,0 +1,20 @@
+node_modules
+.DS_Store
+*.log
+
+# Expo
+.expo
+.expo-shared
+demo-app/ios/Pods
+demo-app/ios/build
+demo-app/android/.gradle
+demo-app/android/build
+demo-app/android/app/build
+
+# Remotion
+video/out
+
+# Editor / OS
+.idea
+.vscode
+*.iml
