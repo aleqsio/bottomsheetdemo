@@ -24,7 +24,7 @@ export const HookScene: React.FC<Props> = ({ keyword, duration }) => {
           style={{
             fontFamily: fonts.display,
             fontSize: 220,
-            fontWeight: 900,
+            fontWeight: 700,
             letterSpacing: -8,
             color: colors.textPrimary,
             lineHeight: 1,

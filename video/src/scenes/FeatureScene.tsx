@@ -8,7 +8,7 @@ import {
   Video,
   getStaticFiles,
 } from 'remotion';
-import { colors, fonts } from '../theme';
+import { colors, fonts, sceneAccents } from '../theme';
 
 const recordingExists = (name: string): boolean => {
   try {
@@ -20,15 +20,18 @@ const recordingExists = (name: string): boolean => {
 };
 
 type Props = {
+  sceneId: string;
   keyword: string;
   subtitle: string;
   recording?: string;
   duration: number;
 };
 
-export const FeatureScene: React.FC<Props> = ({ keyword, subtitle, recording, duration }) => {
+export const FeatureScene: React.FC<Props> = ({ sceneId, keyword, subtitle, recording, duration }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+
+  const a = sceneAccents[sceneId] ?? { main: colors.accent, soft: colors.accentSoft, onAccent: colors.primaryBlue };
 
   const enter = spring({ frame, fps, config: { damping: 18 } });
   const exit = interpolate(frame, [duration - 10, duration], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
@@ -44,13 +47,27 @@ export const FeatureScene: React.FC<Props> = ({ keyword, subtitle, recording, du
 
   return (
     <AbsoluteFill style={{ flexDirection: 'row', alignItems: 'center', padding: '0 120px' }}>
+      {/* Background accent blob */}
+      <div
+        style={{
+          position: 'absolute',
+          top: -120,
+          right: -120,
+          width: 480,
+          height: 480,
+          borderRadius: 240,
+          backgroundColor: a.main,
+          opacity: 0.14,
+        }}
+      />
+
       {/* Left: text */}
-      <div style={{ flex: 1, maxWidth: 900 }}>
+      <div style={{ flex: 1, maxWidth: 900, position: 'relative' }}>
         <div
           style={{
             fontFamily: fonts.mono,
             fontSize: 16,
-            color: colors.accent,
+            color: a.main,
             letterSpacing: 4,
             fontWeight: 700,
             marginBottom: 24,
@@ -64,8 +81,8 @@ export const FeatureScene: React.FC<Props> = ({ keyword, subtitle, recording, du
           style={{
             fontFamily: fonts.display,
             fontSize: 110,
-            fontWeight: 900,
-            color: colors.textPrimary,
+            fontWeight: 700,
+            color: colors.primaryBlue,
             letterSpacing: -3,
             lineHeight: 1,
             opacity: keywordOpacity,
@@ -99,7 +116,7 @@ export const FeatureScene: React.FC<Props> = ({ keyword, subtitle, recording, du
           transform: `translateX(${phoneX}px)`,
         }}
       >
-        <PhoneFrame recording={recording} duration={duration} />
+        <PhoneFrame recording={recording} accent={a.main} />
       </div>
     </AbsoluteFill>
   );
@@ -109,7 +126,7 @@ const PHONE_W = 480;
 const PHONE_H = 980;
 const BEZEL = 14;
 
-const PhoneFrame: React.FC<{ recording?: string; duration: number }> = ({ recording, duration }) => {
+const PhoneFrame: React.FC<{ recording?: string; accent: string }> = ({ recording, accent }) => {
   return (
     <div
       style={{
@@ -119,7 +136,7 @@ const PhoneFrame: React.FC<{ recording?: string; duration: number }> = ({ record
         background: 'linear-gradient(160deg, #2A2A35, #14141B)',
         padding: BEZEL,
         boxShadow:
-          '0 60px 120px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.06) inset',
+          '0 60px 120px rgba(0, 26, 114, 0.20), 0 0 0 1px rgba(0,26,114,0.06) inset',
       }}
     >
       <div
@@ -133,9 +150,9 @@ const PhoneFrame: React.FC<{ recording?: string; duration: number }> = ({ record
         }}
       >
         {recording ? (
-          <RecordingOrPlaceholder src={recording} duration={duration} />
+          <RecordingOrPlaceholder src={recording} accent={accent} />
         ) : (
-          <Placeholder />
+          <Placeholder accent={accent} />
         )}
         {/* notch */}
         <div
@@ -155,25 +172,26 @@ const PhoneFrame: React.FC<{ recording?: string; duration: number }> = ({ record
   );
 };
 
-const RecordingOrPlaceholder: React.FC<{ src: string; duration: number }> = ({ src, duration }) => {
+const RecordingOrPlaceholder: React.FC<{ src: string; accent: string }> = ({ src, accent }) => {
   if (!recordingExists(src)) {
-    return <Placeholder hint={src} />;
+    return <Placeholder hint={src} accent={accent} />;
   }
   return (
     <Video
       src={staticFile(`recordings/${src}`)}
       style={{ width: '100%', height: '100%', objectFit: 'cover' }}
       muted
+      loop
     />
   );
 };
 
-const Placeholder: React.FC<{ hint?: string }> = ({ hint }) => (
+const Placeholder: React.FC<{ hint?: string; accent: string }> = ({ hint, accent }) => (
   <div
     style={{
       width: '100%',
       height: '100%',
-      backgroundColor: colors.bgElevated,
+      backgroundColor: colors.bgMuted,
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -196,8 +214,7 @@ const Placeholder: React.FC<{ hint?: string }> = ({ hint }) => (
         style={{
           fontFamily: fonts.mono,
           fontSize: 12,
-          color: colors.accent,
-          opacity: 0.8,
+          color: accent,
         }}
       >
         public/recordings/{hint}

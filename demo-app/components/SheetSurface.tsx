@@ -1,10 +1,20 @@
 import { View, StyleSheet, ViewProps } from 'react-native';
-import { colors, radius } from '../theme';
+import { colors, palette, radius, shadows } from '../theme';
 
-export function SheetSurface({ children, style, ...rest }: ViewProps) {
+type Props = ViewProps & {
+  /** Accent color for the drag handle. Falls back to a neutral grey. */
+  handleColor?: string;
+};
+
+export function SheetSurface({ children, style, handleColor, ...rest }: Props) {
   return (
     <View style={[styles.surface, style]} {...rest}>
-      <View style={styles.handle} />
+      <View
+        style={[
+          styles.handle,
+          { backgroundColor: handleColor ?? palette.primaryBlue20 },
+        ]}
+      />
       {children}
     </View>
   );
@@ -13,22 +23,18 @@ export function SheetSurface({ children, style, ...rest }: ViewProps) {
 const styles = StyleSheet.create({
   surface: {
     backgroundColor: colors.surface,
-    borderTopLeftRadius: radius.xl,
-    borderTopRightRadius: radius.xl,
+    borderTopLeftRadius: radius.lg,
+    borderTopRightRadius: radius.lg,
     paddingTop: 10,
     paddingHorizontal: 20,
     paddingBottom: 28,
-    shadowColor: '#000',
-    shadowOpacity: 0.18,
-    shadowOffset: { width: 0, height: -6 },
-    shadowRadius: 24,
+    ...shadows.sheet,
   },
   handle: {
     alignSelf: 'center',
     width: 40,
     height: 5,
     borderRadius: 3,
-    backgroundColor: '#D6D6DE',
     marginBottom: 14,
   },
 });

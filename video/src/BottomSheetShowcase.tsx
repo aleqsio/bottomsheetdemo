@@ -33,6 +33,7 @@ export const BottomSheetShowcase: React.FC = () => {
       default:
         inner = (
           <FeatureScene
+            sceneId={scene.id}
             keyword={scene.keyword}
             subtitle={scene.subtitle!}
             recording={scene.recording}
@@ -61,9 +62,9 @@ const Grid: React.FC = () => (
   <AbsoluteFill
     style={{
       backgroundImage:
-        'radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px)',
-      backgroundSize: '40px 40px',
-      opacity: 0.6,
+        'radial-gradient(rgba(0,26,114,0.06) 1px, transparent 1px)',
+      backgroundSize: '48px 48px',
+      opacity: 0.7,
     }}
   />
 );

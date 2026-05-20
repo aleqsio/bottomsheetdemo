@@ -3,7 +3,9 @@ import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { BottomSheet } from '@swmansion/react-native-bottom-sheet';
 import { ScreenBackground } from '../../components/ScreenBackground';
 import { SheetSurface } from '../../components/SheetSurface';
-import { colors, radius, spacing, typography } from '../../theme';
+import { colors, radius, screenAccents, spacing, typography } from '../../theme';
+
+const a = screenAccents.content;
 
 const lines = [
   'Espresso, double shot.',
@@ -22,14 +24,19 @@ export default function ContentDemo() {
   return (
     <ScreenBackground
       title="Sized to fit."
-      subtitle={"Set a detent to 'content' and the sheet measures itself — no fixed heights, no off-by-one."}
-      hint="Tap + to add a line and watch the sheet grow"
+      subtitle="Set a detent to 'content' and the sheet measures itself — no fixed heights, no off-by-one."
+      accent="content"
     >
       <View style={styles.controls}>
-        <Pressable style={styles.btn} onPress={() => setCount((c) => Math.max(1, c - 1))}>
+        <Pressable
+          style={styles.btn}
+          onPress={() => setCount((c) => Math.max(1, c - 1))}
+        >
           <Text style={styles.btnText}>−</Text>
         </Pressable>
-        <Text style={styles.counter}>{count} item{count === 1 ? '' : 's'}</Text>
+        <Text style={styles.counter}>
+          {count} item{count === 1 ? '' : 's'}
+        </Text>
         <Pressable
           style={styles.btn}
           onPress={() => setCount((c) => Math.min(lines.length, c + 1))}
@@ -39,7 +46,7 @@ export default function ContentDemo() {
       </View>
 
       <BottomSheet detents={['content']} index={0}>
-        <SheetSurface>
+        <SheetSurface handleColor={a.main}>
           <Text style={styles.label}>Order</Text>
           <Text style={styles.heading}>Morning routine</Text>
           {lines.slice(0, count).map((line, i) => (
@@ -69,25 +76,25 @@ const styles = StyleSheet.create({
     width: 64,
     height: 64,
     borderRadius: 32,
-    backgroundColor: colors.bgElevated,
+    backgroundColor: a.soft,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.08)',
+    borderColor: colors.borderMuted,
   },
-  btnText: { color: colors.textInverse, fontSize: 28, fontWeight: '300' },
+  btnText: { color: a.main, fontSize: 28, fontWeight: '400' },
   counter: {
-    color: colors.textInverse,
+    color: colors.text,
     fontSize: 22,
     fontWeight: '600',
     minWidth: 100,
     textAlign: 'center',
   },
-  label: { ...typography.caption, color: colors.accent },
+  label: { ...typography.caption, color: a.main },
   heading: { ...typography.title, color: colors.text, marginTop: 4 },
   row: { flexDirection: 'row', alignItems: 'flex-start', marginTop: 10 },
   bullet: {
-    color: colors.accent,
+    color: a.main,
     fontSize: 22,
     lineHeight: 22,
     marginRight: 10,
@@ -96,10 +103,10 @@ const styles = StyleSheet.create({
   line: { ...typography.body, color: colors.text, flex: 1, lineHeight: 22 },
   cta: {
     marginTop: spacing.lg,
-    backgroundColor: colors.text,
+    backgroundColor: a.main,
     paddingVertical: 14,
-    borderRadius: radius.md,
+    borderRadius: radius.pill,
     alignItems: 'center',
   },
-  ctaText: { color: colors.surface, fontWeight: '700', fontSize: 16 },
+  ctaText: { color: a.onAccent, fontWeight: '700', fontSize: 16 },
 });

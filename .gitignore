@@ -14,6 +14,9 @@ demo-app/android/app/build
 # Remotion
 video/out
 
+# Raw screen recordings — re-encoded outputs live in video/public/recordings/
+sourcevids
+
 # Editor / OS
 .idea
 .vscode

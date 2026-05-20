@@ -23,7 +23,7 @@ export const TaglineScene: React.FC<Props> = ({ lines, duration }) => {
               style={{
                 fontFamily: fonts.display,
                 fontSize: 120,
-                fontWeight: 900,
+                fontWeight: 700,
                 lineHeight: 1.05,
                 letterSpacing: -4,
                 color: isLast ? colors.accent : colors.textPrimary,

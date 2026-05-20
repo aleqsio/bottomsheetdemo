@@ -33,7 +33,7 @@ export const TitleScene: React.FC<Props> = ({ keyword, subtitle, duration }) => 
         style={{
           fontFamily: fonts.display,
           fontSize: 96,
-          fontWeight: 800,
+          fontWeight: 700,
           color: colors.textPrimary,
           letterSpacing: -3,
           transform: `translateY(${titleY}px)`,

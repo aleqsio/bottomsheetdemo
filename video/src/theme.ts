@@ -1,16 +1,35 @@
+/**
+ * Software Mansion brand theme for the showcase video.
+ * Mirrors `demo-app/theme/index.ts`.
+ */
+
 export const colors = {
-  bg: '#0B0B12',
-  bgElevated: '#15151F',
-  accent: '#FF5E60',
-  textPrimary: '#FFFFFF',
-  textMuted: 'rgba(255,255,255,0.55)',
-  codeBg: '#15151F',
-  codeBorder: 'rgba(255,255,255,0.08)',
+  bg: '#FFFFFF',
+  bgMuted: '#F4F5F9',
+  surface: '#FFFFFF',
+  primaryBlue: '#001A72',
+  accent: '#FFD61E',      // Brand Yellow 100 (default)
+  accentSoft: '#FFF1B2',  // Brand Yellow 40
+  textPrimary: '#001A72', // primary blue on white
+  textInverse: '#FFFFFF',
+  textMuted: '#6676A5',   // SWM blue 60
+  codeBg: '#F4F5F9',
+  codeBorder: 'rgba(0,26,114,0.08)',
+};
+
+/** Per-screen accents — mirror the demo app. */
+export const sceneAccents: Record<string, { main: string; soft: string; onAccent: string }> = {
+  native:       { main: '#FF6259', soft: '#FFEDF0', onAccent: '#FFFFFF' },
+  content:      { main: '#57B495', soft: '#EBFCF7', onAccent: '#FFFFFF' },
+  modal:        { main: '#38ACDD', soft: '#E1F3FA', onAccent: '#FFFFFF' },
+  scroll:       { main: '#FFD61E', soft: '#FFFAE1', onAccent: '#001A72' },
+  position:     { main: '#001A72', soft: '#E6E8F0', onAccent: '#FFFFFF' },
+  programmatic: { main: '#FA7F7C', soft: '#FFEDF0', onAccent: '#FFFFFF' },
 };
 
 export const fonts = {
-  display: '"Inter", "Helvetica Neue", system-ui, sans-serif',
-  mono: '"JetBrains Mono", "SF Mono", Menlo, monospace',
+  display: '"Aeonik", -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", sans-serif',
+  mono: '"JetBrains Mono", "SF Mono", Menlo, Monaco, monospace',
 };
 
 export const FPS = 30;
