@@ -1,6 +1,13 @@
 import { View, StyleSheet, Text, Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
-import { colors, spacing, typography } from '../theme';
+import {
+  ScreenAccent,
+  colors,
+  fonts,
+  screenAccents,
+  spacing,
+  typography,
+} from '../theme';
 
 type Props = {
   children: React.ReactNode;
@@ -8,15 +15,28 @@ type Props = {
   subtitle?: string;
   hint?: string;
   showBack?: boolean;
+  /** Which brand accent identifies this screen. */
+  accent?: ScreenAccent;
 };
 
-export function ScreenBackground({ children, title, subtitle, hint, showBack = true }: Props) {
+export function ScreenBackground({
+  children,
+  title,
+  subtitle,
+  hint,
+  showBack = true,
+  accent,
+}: Props) {
   const router = useRouter();
+  const accentPalette = accent ? screenAccents[accent] : null;
 
   return (
     <View style={styles.root}>
-      <View style={styles.gradient} />
-      <View style={styles.gradientAccent} />
+      {accentPalette && (
+        <View
+          style={[styles.accent, { backgroundColor: accentPalette.main, opacity: 0.18 }]}
+        />
+      )}
       {showBack && (
         <Pressable onPress={() => router.back()} style={styles.back} hitSlop={16}>
           <Text style={styles.backText}>←  back</Text>
@@ -40,19 +60,13 @@ export function ScreenBackground({ children, title, subtitle, hint, showBack = t
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: colors.bg },
-  gradient: {
-    ...StyleSheet.absoluteFillObject,
-    backgroundColor: colors.bg,
-  },
-  gradientAccent: {
+  accent: {
     position: 'absolute',
-    top: -120,
-    right: -120,
+    top: -140,
+    right: -140,
     width: 360,
     height: 360,
     borderRadius: 180,
-    backgroundColor: colors.accent,
-    opacity: 0.18,
   },
   back: {
     position: 'absolute',
@@ -63,9 +77,10 @@ const styles = StyleSheet.create({
     zIndex: 10,
   },
   backText: {
-    color: colors.textInverse,
+    color: colors.text,
     fontSize: 14,
     fontWeight: '500',
+    fontFamily: fonts.medium,
     opacity: 0.7,
   },
   header: {
@@ -73,13 +88,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.xl,
     paddingBottom: spacing.lg,
   },
-  title: { ...typography.display, color: colors.textInverse },
+  title: { ...typography.display, color: colors.text },
   subtitle: {
     ...typography.body,
-    color: colors.textInverse,
-    opacity: 0.65,
+    color: colors.textMuted,
     marginTop: spacing.sm,
-    lineHeight: 22,
   },
   body: { flex: 1 },
   hintWrap: {
@@ -91,7 +104,6 @@ const styles = StyleSheet.create({
   },
   hint: {
     ...typography.caption,
-    color: colors.textInverse,
-    opacity: 0.5,
+    color: colors.textMuted,
   },
 });

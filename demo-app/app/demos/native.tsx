@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { View, Text, StyleSheet, Pressable, Image } from 'react-native';
+import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { BottomSheet } from '@swmansion/react-native-bottom-sheet';
 import { ScreenBackground } from '../../components/ScreenBackground';
 import { SheetSurface } from '../../components/SheetSurface';
-import { colors, radius, spacing, typography } from '../../theme';
+import { colors, radius, screenAccents, spacing, typography } from '../../theme';
 
 const detents = [120, 240, 'content'] as const;
+const a = screenAccents.native;
 
 export default function NativeDemo() {
   const [index, setIndex] = useState(1);
@@ -14,7 +15,7 @@ export default function NativeDemo() {
     <ScreenBackground
       title="Drag me."
       subtitle="A real native sheet — driven by gestures on the UI thread."
-      hint="Drag the sheet between snap points"
+      accent="native"
     >
       <View style={styles.heroWrap}>
         <View style={styles.heroCard}>
@@ -29,7 +30,7 @@ export default function NativeDemo() {
         index={index}
         onIndexChange={setIndex}
       >
-        <SheetSurface>
+        <SheetSurface handleColor={a.main}>
           <Text style={styles.label}>Ticket details</Text>
           <Text style={styles.heading}>General admission</Text>
           <View style={styles.row}>
@@ -62,22 +63,22 @@ export default function NativeDemo() {
 const styles = StyleSheet.create({
   heroWrap: { paddingHorizontal: spacing.xl, marginTop: spacing.lg },
   heroCard: {
-    backgroundColor: colors.bgElevated,
+    backgroundColor: a.soft,
     borderRadius: radius.lg,
     padding: spacing.lg,
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.06)',
+    borderColor: colors.borderMuted,
   },
-  heroEyebrow: { ...typography.caption, color: colors.accent },
+  heroEyebrow: { ...typography.caption, color: a.main },
   heroTitle: {
-    color: colors.textInverse,
+    color: colors.text,
     fontSize: 28,
     fontWeight: '700',
     letterSpacing: -0.5,
     marginTop: spacing.sm,
   },
-  heroMeta: { color: colors.textInverse, opacity: 0.55, marginTop: 4, fontSize: 13 },
-  label: { ...typography.caption, color: colors.accent, marginBottom: 6 },
+  heroMeta: { color: colors.textMuted, marginTop: 4, fontSize: 13 },
+  label: { ...typography.caption, color: a.main, marginBottom: 6 },
   heading: { ...typography.title, color: colors.text },
   row: { flexDirection: 'row', marginTop: spacing.lg, gap: spacing.lg },
   col: { flex: 1 },
@@ -91,10 +92,10 @@ const styles = StyleSheet.create({
   },
   cta: {
     marginTop: spacing.lg,
-    backgroundColor: colors.text,
+    backgroundColor: a.main,
     paddingVertical: 14,
-    borderRadius: radius.md,
+    borderRadius: radius.pill,
     alignItems: 'center',
   },
-  ctaText: { color: colors.surface, fontWeight: '700', fontSize: 16 },
+  ctaText: { color: a.onAccent, fontWeight: '700', fontSize: 16 },
 });

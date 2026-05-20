@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { View, Text, StyleSheet, FlatList } from 'react-native';
 import { BottomSheet } from '@swmansion/react-native-bottom-sheet';
 import { ScreenBackground } from '../../components/ScreenBackground';
-import { colors, radius, spacing, typography } from '../../theme';
+import { colors, radius, screenAccents, shadows, spacing, typography } from '../../theme';
+
+const a = screenAccents.scroll;
 
 const tracks = [
   { id: '1', title: 'Lost in Yesterday', artist: 'Tame Impala', duration: '5:13' },
@@ -28,7 +30,7 @@ export default function ScrollDemo() {
     <ScreenBackground
       title="Scrolls inside."
       subtitle="Drag the sheet up; once it's open, the list takes over. The sheet only takes the gesture back when the list is at the top."
-      hint="Drag up, then scroll the list, then drag back down"
+      accent="scroll"
     >
       <View style={styles.heroWrap}>
         <Text style={styles.heroEyebrow}>Now playing</Text>
@@ -36,13 +38,14 @@ export default function ScrollDemo() {
         <Text style={styles.heroMeta}>Tame Impala · 2020 · 14 tracks</Text>
       </View>
 
-      <BottomSheet detents={[150, 720]} index={index} onIndexChange={setIndex}>
+      <BottomSheet detents={[150, 'content']} index={index} onIndexChange={setIndex}>
         <View style={styles.surface}>
           <View style={styles.handle} />
           <Text style={styles.label}>Tracklist</Text>
           <FlatList
             data={tracks}
             keyExtractor={(t) => t.id}
+            style={styles.list}
             renderItem={({ item, index: i }) => (
               <View style={styles.track}>
                 <Text style={styles.trackNum}>{String(i + 1).padStart(2, '0')}</Text>
@@ -64,32 +67,33 @@ export default function ScrollDemo() {
 
 const styles = StyleSheet.create({
   heroWrap: { paddingHorizontal: spacing.xl, marginTop: spacing.lg },
-  heroEyebrow: { ...typography.caption, color: colors.accent },
+  heroEyebrow: { ...typography.caption, color: a.main },
   heroTitle: {
-    color: colors.textInverse,
+    color: colors.text,
     fontSize: 32,
     fontWeight: '800',
     letterSpacing: -0.6,
     marginTop: spacing.sm,
   },
-  heroMeta: { color: colors.textInverse, opacity: 0.55, marginTop: 4, fontSize: 13 },
+  heroMeta: { color: colors.textMuted, marginTop: 4, fontSize: 13 },
   surface: {
-    flex: 1,
     backgroundColor: colors.surface,
-    borderTopLeftRadius: radius.xl,
-    borderTopRightRadius: radius.xl,
+    borderTopLeftRadius: radius.lg,
+    borderTopRightRadius: radius.lg,
     paddingTop: 10,
     paddingHorizontal: 20,
+    ...shadows.sheet,
   },
+  list: { height: 620 },
   handle: {
     alignSelf: 'center',
     width: 40,
     height: 5,
     borderRadius: 3,
-    backgroundColor: '#D6D6DE',
+    backgroundColor: a.main,
     marginBottom: 14,
   },
-  label: { ...typography.caption, color: colors.accent, marginBottom: spacing.md },
+  label: { ...typography.caption, color: a.main, marginBottom: spacing.md },
   track: {
     flexDirection: 'row',
     alignItems: 'center',

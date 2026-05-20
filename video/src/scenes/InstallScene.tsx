@@ -37,7 +37,7 @@ export const InstallScene: React.FC<Props> = ({ command, duration }) => {
           padding: '36px 48px',
           fontFamily: fonts.mono,
           fontSize: 48,
-          fontWeight: 600,
+          fontWeight: 500,
           color: colors.textPrimary,
           opacity,
           transform: `translateY(${y}px)`,
